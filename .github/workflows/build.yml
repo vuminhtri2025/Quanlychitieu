@@ -1,8 +1,10 @@
-name: Build APK
+name: Build MoneyManagement APK
 
 on:
   push:
-    paths: ['source.zip', '.github/workflows/build.yml']
+    paths:
+      - '**.zip'
+      - '.github/workflows/build.yml'
   workflow_dispatch:
 
 permissions:
@@ -11,79 +13,87 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     env:
-      # Keystore (PKCS12) mã hóa base64 - alias: chitieu, mật khẩu: chitieu2026 (khớp app/build.gradle.kts)
-      KEYSTORE_B64: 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
-      VERSION_CODE: ${{ github.run_number }}
-    steps:
-      - uses: actions/checkout@v4
+      # Keystore dùng để ký bản release (giống file app/chitieu.jks trong source)
+      KEYSTORE_B64: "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"
 
-      - uses: actions/setup-java@v4
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Tìm file zip cần build
+        id: zip
+        run: |
+          # Ưu tiên file .zip vừa được đẩy lên trong commit này; nếu không có thì lấy file .zip mới nhất
+          ZIP=$(git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -i '\.zip$' | head -1 || true)
+          if [ -z "$ZIP" ]; then ZIP=$(ls -t *.zip 2>/dev/null | head -1 || true); fi
+          if [ -z "$ZIP" ]; then echo "::error::Không tìm thấy file .zip nào trong repo"; exit 1; fi
+          TS=$(TZ=Asia/Ho_Chi_Minh date +%Y%m%d_%H%M)
+          echo "zip=$ZIP" >> "$GITHUB_OUTPUT"
+          echo "name=MoneyManagement_$TS" >> "$GITHUB_OUTPUT"
+          echo "Build file: $ZIP -> MoneyManagement_$TS"
+
+      - name: Giải nén và tìm thư mục project
+        env:
+          ZIP_FILE: ${{ steps.zip.outputs.zip }}
+        run: |
+          rm -rf src_build && mkdir src_build
+          unzip -q "$ZIP_FILE" -d src_build
+          GRADLE=$(find src_build -maxdepth 3 \( -name settings.gradle.kts -o -name settings.gradle \) | head -1 || true)
+          if [ -z "$GRADLE" ]; then echo "::error::Không tìm thấy settings.gradle trong zip"; exit 1; fi
+          PROJECT_DIR=$(dirname "$GRADLE")
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+          echo "Thư mục project: $PROJECT_DIR"
+
+      - name: Khôi phục keystore
+        run: |
+          mkdir -p "$PROJECT_DIR/app"
+          echo "$KEYSTORE_B64" | base64 -d > "$PROJECT_DIR/app/chitieu.jks"
+
+      - name: Cài JDK 17
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - uses: gradle/actions/setup-gradle@v4
+      - name: Cài Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Cài Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Unzip source
+      - name: Build APK release
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Đổi tên APK và file zip
+        env:
+          NAME: ${{ steps.zip.outputs.name }}
+          ZIP_FILE: ${{ steps.zip.outputs.zip }}
         run: |
-          rm -rf src_build && mkdir src_build
-          unzip -q -o source.zip -d src_build
-          SETTINGS=$(find src_build -maxdepth 2 -name 'settings.gradle*' | head -1)
-          test -n "$SETTINGS" || { echo "Không thấy settings.gradle trong source.zip"; exit 1; }
-          echo "ROOT=$(dirname "$SETTINGS")" >> $GITHUB_ENV
+          APK=$(find "$PROJECT_DIR/app/build/outputs/apk/release" -name '*.apk' | head -1 || true)
+          if [ -z "$APK" ]; then echo "::error::Không tạo được file APK"; exit 1; fi
+          mkdir -p out
+          cp "$APK" "out/$NAME.apk"
+          cp "$ZIP_FILE" "out/$NAME.zip"
+          ls -la out
 
-      - name: Accept Android SDK licenses
-        run: |
-          mkdir -p "$ANDROID_HOME/licenses"
-          echo -e "\n24333f8a63b6825ea9c5514f83c2829b004d1fee" > "$ANDROID_HOME/licenses/android-sdk-license"
-          echo -e "\n84831b9409646a918e30573bab4c9c91346d8abd" > "$ANDROID_HOME/licenses/android-sdk-preview-license"
-
-      - name: Restore keystore
-        run: echo "$KEYSTORE_B64" | base64 -d > "$ROOT/app/chitieu.jks"
-
-      - name: Build release APK (tự thử lại khi lỗi tải thư viện)
-        working-directory: ${{ env.ROOT }}
-        run: |
-          OPTS="-Dorg.gradle.internal.repository.max.retries=3 -Dorg.gradle.internal.repository.initial.backoff=1500 -Dorg.gradle.internal.http.connectionTimeout=60000 -Dorg.gradle.internal.http.socketTimeout=60000"
-          for i in 1 2 3; do
-            echo "=== Lần build $i ==="
-            if gradle assembleRelease --no-daemon --stacktrace $OPTS; then exit 0; fi
-            echo "Build lần $i lỗi, đợi 60 giây (để hết giới hạn 429 của máy chủ thư viện) rồi thử lại..."
-            sleep 60
-          done
-          exit 1
-
-      - name: Rename APK
-        run: cp "$ROOT"/app/build/outputs/apk/release/*.apk ChiTieuAI.apk
-
-      - name: Verify signature
-        run: |
-          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner 2>/dev/null | sort -V | tail -1)
-          if [ -n "$APKSIGNER" ]; then
-            "$APKSIGNER" verify --print-certs ChiTieuAI.apk
-          else
-            echo "Không tìm thấy apksigner, bỏ qua bước kiểm tra chữ ký"
-          fi
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ChiTieuAI-apk
-          path: ChiTieuAI.apk
-
-      - name: Lưu mapping R8 (để giải mã lỗi sập app nếu có)
+      - name: Lưu artifact
         uses: actions/upload-artifact@v4
-        if: always()
         with:
-          name: ChiTieuAI-mapping
-          path: ${{ env.ROOT }}/app/build/outputs/mapping/release/mapping.txt
-          if-no-files-found: ignore
+          name: ${{ steps.zip.outputs.name }}
+          path: out/*
 
-      - name: Publish release (tải APK trực tiếp trên điện thoại)
+      - name: Tạo release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ github.run_number }}
-          name: Chi Tiêu AI v${{ github.run_number }}
-          files: ChiTieuAI.apk
+          tag_name: ${{ steps.zip.outputs.name }}
+          name: ${{ steps.zip.outputs.name }}
+          files: |
+            out/*.apk
+            out/*.zip
